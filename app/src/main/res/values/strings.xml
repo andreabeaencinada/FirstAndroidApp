@@ -1,0 +1,382 @@
+<resources>
+    <string name="app_name">Problem Set Solutions</string>
+    <string name="error">can\'t find content</string>
+
+    <!--Pyramids of Naga'setti-->
+    <string name="pyramidsOfNagasetti">Pyramids of Naga\'setti</string>
+    <string name="pyramidsOfNagasettiDesc">
+        """The ancient kingdom of Naga\'setti is renowned for its majestic pyramids, each a marvel of architectural ingenuity. As the chief programmer for the kingdom, you've been tasked with creating a virtual representation of these pyramids. Your mission is to write a program that prints a pyramid of a given height using a specified character.
+
+[Input]
+The input will consist of an integer N, where 1 ≤ N ≤ 50, representing the height of the pyramid followed by a character C, where C is any character other than '-', that will be used to build the pyramid.
+
+[Output]
+Print a pyramid of height N using the character C and use the character '-' to represent the sky. The pyramid should be centered, and each level should be symmetric."""
+    </string>
+    <string name="pyramidsOfNagasettiSolution">
+        """fun makePyramid(it: Pair\u003CInt, Char\u003E) {
+    val height = it.first
+    val char = it.second
+    for (i in 1..height) {
+        val sky = sky(height-i)
+        print(sky)
+        for(j in 1..\u003C(i*2))
+            print(char)
+        println(sky)
+    }
+    println()
+}
+
+fun sky(n: Int): String {
+    var representsSky = \"\"
+    for(i in 1..n)
+        representsSky += \"-\"
+    return representsSky
+}
+
+fun main() {
+    val input = arrayOf(Pair(5, '#'), Pair(4, '@'), Pair(2, '*'))
+    input.forEach
+        makePyramid(it)
+}"""
+    </string>
+
+    <!--Shift Cipher-->
+    <string name="shiftCipher">Shift Cipher</string>
+    <string name="shiftCipherDesc">
+        """In the neon-lit sprawl of Nagatronia, where skyscrapers pierce the sky and digital rain blurs the lines between virtual and real, the Shift Cipher has evolved into a crucial tool for the cyber resistance. In this world of hyper-connectivity and omnipresent surveillance, encrypted communication is the lifeline of freedom fighters. The Shift Cipher is an encryption and decryption tool that works by substituting each letter in the plaintext by a letter some fixed number of positions, to the left or to the right, in the alphabet. This number, along with a direction-indicating letter, is called the secret shift key that is only shared among the members of the CipherCorps. The Shift Cipher, once a simple tool, now operates within the complex algorithms of AI, shifting not just letters, but entire paradigms of thought.
+
+As an aspiring member of the CipherCorps, you will need to decipher some friendly transmissions during a combat drill as a test in order to officially join the resistance.
+
+[Input]
+The input will consist of the ciphertext message that is to be deciphered and may contain letters in lowercase, punctuations, and spaces. The next line will be the secret shift key that will consist of a single letter D, where D can either be L or R to indicate shift direction, attached to a whole number N indicating the number of shifts, ex. L23, R6, R19.
+
+[Output]
+Display the deciphered message retaining all non-letter characters in the message. If the secret shift key is invalid, simply display \"Invalid secret shift key\".
+    """
+        </string>
+        <string name="shiftCipherSolution">
+            """fun shiftCipher(message: String, shiftDirection: String): String {
+    var decipheredMessage = \"\"
+    val shiftSign = shiftDirection.first()
+    var shift = shiftDirection.drop(1).toInt()
+    shift %=26
+    if(shiftSign !in listOf(\'l\', \'r\'))
+        return \"Invalid secret shift key\"
+    message.forEach {
+        if (!it.isLetter())
+            decipheredMessage += it
+        else {
+            for(i in 97..122) {
+                if (it.code == i) {
+                    decipheredMessage += if (shiftSign == \'l\') {
+                        if (i - 97 + shift \u003C 26)
+                            (i + shift).toChar()
+                        else
+                            (i + shift - 26).toChar()
+                    } else if ( i - shift \u003C 97)
+                        (i + 26 - shift).toChar()
+                    else
+                        (i - shift).toChar()
+                }
+            }
+        }
+    }
+    return decipheredMessage
+}
+
+fun main() {
+    val messages = arrayOf(
+        \"xunu nluhmgcmmcih mnuln: jliwyyx ni mywnil t6. yrjywn fulay junlifm ufiha nby qus. yhx.\",
+        \"fvezs xieq eaemxmrk ibxvegxmsr ex wigxsv b19. wxexyw: yrhixigxih\",
+        \"krvwloh sdwurov ghwhfwhg lq vhfwru a19. eudyr whdp prylqj wr hawudfwlrq vlwh e lq vhfwru b12.\")
+    val shiftKeys = arrayOf(\"l6\", \"r4\", \"l49\")
+    messages.forEachIndexed{ index, message ->
+    println(shiftCipher(message, shiftKeys[index])) }
+}
+    """
+        </string>
+
+    <!--Learning to Capitalize-->
+    <string name="learningToCapitalize">Learning to Capitalize</string>
+    <string name="learningToCapitalizeDesc">
+        """In computer science, there exists primitive data types. Character is one such primitive data type. A character is a single display unit of information equivalent to one alphabetic letter or symbol. Letters, numbers, punctuations or symbols, and even white spaces are all characters. In general, a character is a single unit of written speech. A sequence of characters, on the other hand, is called a string. In human language, a word is basically a sequence of characters or a string without a whitespace, a sentence then is technically a sequence of words, and a paragraph a sequence of sentences, etc. Words, sentences, and paragraphs are all strings. Strings, however, can also be empty.
+
+Having said that, your goal then is: given a single-line input string, capitalize the first letter of each word. All input will contain at least one character.
+        """
+    </string>
+    <string name="learningToCapitalizeSolution">
+        """fun main() {
+    val inputs = arrayOf(\"hello world!\", \"\'cos it\'s complicated\", \"Oh nO!\")
+    inputs.forEach { input ->
+        val words = input.split(\" \")
+        val capitalizedWords = words.map { word ->
+            if (word.isNotEmpty()) {
+                var firstLetter = -1
+                for (i in word.indices) {
+                    if (word[i].isLetter()) {
+                        firstLetter = i
+                        break
+                    }
+                }
+                if (firstLetter != -1)
+                    \"${word.substring(0, firstLetter)}${word[firstLetter].uppercaseChar()}${word.substring(firstLetter + 1)}\"
+                else
+                    word
+            } else
+                word
+        }
+        val capitalizedFirstWord = capitalizedWords.joinToString(\" \")
+        println(capitalizedFirstWord)
+    }
+}
+        """
+    </string>
+
+    <!--Readable Mobile Number-->
+    <string name="readableMobileNumber">Readable Mobile Numbers</string>>
+    <string name="readableMobileNumberDesc">
+        """Mobile phones has been around us for quite a long while now. They evolved into powerful handheld devices that is capable of handling simple to extensive tasks such as sending SMS, making phone calls, taking photos, editing those photos, even augmenting our mediocre mathematical problem-solving skills. We even use it for entertainment, shopping, food delivery, and many others. It also gave rise to mobile development that you are probably applying for right now. Despite these awesome development in mobile phones that we won\'t bother try making you do, one aspect of it still remains unfriendly to its user \u2026 mobile numbers. Mobile numbers tend to be formatted differently depending on how it was programmed to be displayed and sometimes, it can be really difficult trying to read an 11-digit number not separated by any space at all.
+
+You, being a good programmer yourself, wanted to make these pesky mobile numbers be easily readable to your users and beautifully uniform. Your task is to enforce formatting of mobile numbers to follow this format: (+63) XXX XXX XXXX. Note that we assume the number to be a PH mobile number. For numbers that are not recognizably mobile numbers, display \"Invalid\".
+        """
+    </string>
+    <string name="readableMobileNumberSolution">
+        """fun mobileNumber(mobNum: String): String {
+    val readableMobileNum =  mobNum.filter { it.isDigit() }
+    return when {
+        readableMobileNum.startsWith(\"09\") \u0026\u0026 readableMobileNum.length == 11 -> \"(+63) ${readableMobileNum.substring(1, 4)} ${readableMobileNum.substring(4, 7)} ${readableMobileNum.substring(7)}\"
+        readableMobileNum.startsWith(\"639\") \u0026\u0026 readableMobileNum.length == 12 -> \"(+63) ${readableMobileNum.substring(2, 5)} ${readableMobileNum.substring(5, 8)} ${readableMobileNum.substring(8)}\"
+        readableMobileNum.startsWith(\"9\") \u0026\u0026 readableMobileNum.length == 10 -> \"(+63) ${readableMobileNum.substring(0,3)} ${readableMobileNum.substring(3, 6)} ${readableMobileNum.substring(6)}\"
+        else -> \"Invalid\"
+    }
+}
+
+fun main() {
+    val mobileNum = arrayOf(\"900 123 4567\", \"9113334444\", \"639177654321\", \"8110000\", \"0919-012-3456\", \"09201112222\", \"(054)811-3333\", \"99.99\")
+    mobileNum.forEach {
+        println(mobileNumber(it)) }
+}
+        """
+    </string>
+
+    <!--Character Frequency-->
+    <string name="characterFrequency">Character Frequency</string>
+    <string name="characterFrequencyDesc">
+        """Given a string of length N. Find the most repeated character in the string. If many characters appear in the same number of times, find the smallest one.
+
+[Input]
+Each line will contain a string S of length N. S will only contain alphabetic characters.
+
+[Output]
+Display the most repeated character of S, as described above, and the number of times it appeared.
+        """
+    </string>
+    <string name="characterFrequencySolution">
+        """fun mostRepeatedChar(s: String) {
+    val charCount = mutableMapOfChar, Int>()
+    var mostRepeatedChar = s.first()
+    var maxCount = 1
+    s.forEachIndexed {index, char ->
+        charCount[char] = charCount[char]?.plus(1) ?: 1
+
+        if (charCount[char]!! > maxCount) {
+            mostRepeatedChar = char
+            maxCount = charCount[char]!!
+        } else if (charCount[char] == maxCount \u0026\u0026 char \u003C mostRepeatedChar)
+            mostRepeatedChar = char
+    }
+    println(\"$mostRepeatedChar $maxCount\")
+}
+
+fun main() {
+    val inputStr = arrayOf(\"Hello\", \"developers\", \"Character\", \"alphabetical\", \"constraints\", \"basketball\")
+    inputStr.forEach {
+        mostRepeatedChar(it.lowercase())
+    }
+}
+        """
+    </string>
+
+    <!--Contains Duplicate II-->
+    <string name="containsDuplicate">Contains Duplicate II</string>
+    <string name="containsDuplicateDesc">
+        """Given an array of integers and an integer k, find out whether there are two distinct indices i and j in the array such that nums[i] = nums[j] and the absolute difference between i and j is at most k.
+
+[Input]
+Each line will consist of a set of integers followed by k then the integer value of k.
+
+[Output]
+Display true if such a pair exists and false otherwise.
+        """
+    </string>
+    <string name="containsDuplicateSolution">
+        """fun hasDuplicate(nums: IntArray, k: Int): Boolean {
+    val numSet = mutableSetOf\u003CInt>()
+    for (index in nums.indices) {
+        if (index > k)
+            numSet.remove(nums[index - k - 1])
+        if (!numSet.add(nums[index]))
+            return true
+    }
+    return false
+}
+
+fun main() {
+    val nums = arrayOf(
+        intArrayOf(1, 2, 3, 1),
+        intArrayOf(1, 0, 1, 1),
+        intArrayOf(1, 2, 3, 1, 2, 3),
+        intArrayOf(1, 2, 3, 1, 1, 2, 1)
+    )
+    val k = arrayOf(3, 1, 2, 2)
+    nums.forEachIndexed { index, it ->
+        val results = hasDuplicate(it, k[index])
+        println(results)
+    }
+}
+        """
+    </string>
+
+    <!--Parenthesis Matching-->
+    <string name="parenthesisMatching">Parenthesis Matching</string>
+    <string name="parenthesisMatchingDesc">
+        """Parentheses have been a part of every programmer\'s journey in learning programming, and one of the conveniences that modern IDEs provide today is flagging unmatched parentheses for us. While this might not guarantee a bug\u002Dfree program, it does lead to a much faster and worry\u002Dfree experience when compiling and running our programs, saving us a lot of time searching for that parenthesis with a missing pair. To honor and appreciate the forefathers who created this simple yet helpful feature, you are to replicate this behavior. Display \\"All clear\\" when all parentheses have matching pairs. On the other hand, display the position of the parenthesis with a missing pair \u2014 \\"No matching \'(\' at column 9\".
+        """
+    </string>
+    <string name="parenthesisMatchingSolution">
+        """fun matchParenthesis(str: String): String {
+    var parentheses = mutableListOf\u003CInt\u003E()
+    str.forEachIndexed {index, char ->
+        if (char == \'(\')
+            parentheses += index
+        else if(char == \')\'){
+            if(parentheses.isNotEmpty())
+                parentheses.removeLast()
+            else
+                return \"No matching \')\' in ${index+1}\"
+        }
+    }
+    if(parentheses.isNotEmpty())
+        return \"No matching \'(\' in ${parentheses.first() + 1}\"
+    return \"All Clear\"
+}
+
+fun main() {
+    val inputStr = arrayOf(\"x = (x + 1)\u005E2\",
+        \"foo(bar))\",
+        \"f1(f2(), f3(f4(), f5())\",
+        \"sort(flatten(listOf(5, 6, 7), listOf(9, 2, 3)))\")
+    inputStr.forEach {
+        println(matchParenthesis(it)) }
+}
+        """
+    </string>
+
+    <!--Niner Number-->
+    <string name="ninerNumber">Niner Number</string>
+    <string name="ninerNumberDesc">
+        """While playing lucky 9, a group of friends got so bored with its basic rules that they thought of changing some parts of the rules of the game. Instead of drawing two cards, they would each get 3. Instead of adding the values of these cards, they would instead multiply the smallest and the largest of the 3 and divide the result by the remaining. Face cards will not be 0 but will instead continue, the Jack will be 11, the Queen will be 12, and the King will be 13. Additionally, they would add a bonus 3 when they get the same symbols on all the cards, add 2 when they got at least 2 similar symbols, and none if all cards have different symbols. The winner will then be the one whose last digit(right-most) of the result closest to 9. Unfortunately, they had a hard time computing these values since they don’t have a calculator and took one game a long time before a winner can be decided. As exciting as those rules may be, we are much more concerned whether a particular number can be perfectly divided by nine without a remainder. After all, this is still a game of lucky nine. For numbers that fit the said requirement, you are to display either Win or Lose. All input will be a non-negative whole number.
+        """
+    </string>
+    <string name="ninerNumberSolution">
+        """fun ninerNumber(number: Long): String {
+    if(number % 9 == 0L) return \"Win\" else return \"Lose\"
+}
+
+fun main() {
+    val inputNumber = listOf(
+        1924L,
+        18927L,
+        1368945L,
+        4681L,
+        2147483655L
+    )
+    inputNumber.forEach{
+        val result = ninerNumber(it)
+        println(result)
+    }
+}
+        """
+    </string>
+
+<!--    //Search Properly-->
+    <string name="searchProperly">Search Properly</string>
+    <string name="searchProperlyDesc">
+        """With the ever increasing and expanding use of e-commerce across the globe, we were given access to ever increasing number of products of various types of goods both locally-made and imported from other countries. While it is always good to have many items to choose from, it has been increasingly difficult to look for a specific product that we really want. Most e-commerce platforms did the logical decision of providing a search feature to help us in this concern. As a programmer yourself, it is important that you know how to do a proper search feature of your own. And to add extra challenge to this simple problem, you are to support multiple search keywords.
+
+The data set that you will be searching through will be strings that may or may not contain spaces but not new line. Input will be strings separated by new line for each data set entry and will end upon receiving a dollar ($) symbol, after which is the search keyword that may or may not contain spaces but not new line. A new line after the search keyword should start the search and retrieve the results.
+        """
+    </string>
+    <string name="searchProperlySolution">
+        """fun search(key: List\u003CString\u003E, sentence: Array\u003CString\u003E): MutableList\u003CString> {
+    val results: MutableList\u003CString> = mutableListOf()
+    sentence.forEach {
+        val lowerCaseSentence = it.lowercase()
+        var foundKeywords = true
+        for (k in key) {
+            if(k.lowercase() !in lowerCaseSentence) {
+                foundKeywords = false
+                break
+            }
+        }
+        if(foundKeywords)
+            results.add(it)
+    }
+    return results
+}
+
+fun main() {
+    val sentences = arrayOf(
+        \"USB-A to USB-C Charging Cable\",
+        \"USB-A to Lightning Charging Cable\",
+        \"USB-A to HDMI Adapter\",
+        \"USB-C to USB-C Charging Cable\",
+        \"USB-C to Lightning Charging Cable\",
+        \"USB-C to HDMI Adapter\",
+        \"3-in-1 Adapter USB-C, USB-A, \u0026 HDMI\",
+        \"Lightning to HDMI Adapter\")
+    val searchKeyword = \"usb adapter\".split(\" \")
+    val result: MutableList\u003CString> = search(searchKeyword, sentences)
+    result.forEach {println(it)}
+}
+        """
+    </string>
+
+<!--    Simple Interest Calculator-->
+    <string name="simpleInterestCalcu">Simple Interest Calculator</string>
+    <string name="simpleInterestCalcuDesc">
+        """One day, you stumble upon an ad offering a loan of ₱40,000 to be paid back over 12 months with a monthly payment of ₱3,969.33. Being a responsible adult, you calculate the total interest you will be paying and the monthly interest rate for this loan.
+
+[Input]
+The input will consist of the principal amount, the monthly payment, and the number of months over which the loan will be repaid. Both amounts will be in comma-separated format with two decimal places.
+
+[Output]
+Display the total interest you will be paying, followed by the interest per month, and then the rate in percent, all rounded to two decimal places.
+        """
+    </string>
+    <string name="simpleInterestCalcuSolution">
+        """fun simpleInterestCalcu(principalAmount: Double, monthlyPayment: Double, numOfMonths: Int) {
+    val formats = DecimalFormat(\"#,##0.00\")
+    val totalInterest = (monthlyPayment * numOfMonths) - principalAmount
+    val interestPerMonth = totalInterest / numOfMonths
+    val rateInPercent = totalInterest / (principalAmount * numOfMonths)*100
+    println(\"${formats.format(totalInterest)} ${formats.format(interestPerMonth)} ${formats.format(rateInPercent)}%\")
+}
+
+fun main() {
+    val input = arrayOf(
+        arrayOf(40000.00, 3969.33, 12),
+        arrayOf(120000.00, 5493.33, 36),
+        arrayOf(1799000.00, 50312.03, 60),
+        arrayOf(182000.00, 8313.36, 36)
+    )
+    input.forEach {
+        simpleInterestCalcu(it[0].toDouble(), it[1].toDouble(), it[2].toInt()) }
+}
+        """
+    </string>
+    <string name="description">Description:</string>
+    <string name="problem_set_solutions">Problem Set Solutions</string>
+    <string name="solution">Solution:</string>
+</resources>
