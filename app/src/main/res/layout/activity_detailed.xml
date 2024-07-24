@@ -105,7 +105,8 @@
                 android:text="@string/pyramidsOfNagasettiSolution"
                 android:textColor="?attr/colorSecondaryVariant"
                 android:layout_gravity="center"
-                android:textSize="17sp" />
+                android:textSize="17sp"
+                android:typeface="monospace"/>
 
         </LinearLayout>
     </ScrollView>
