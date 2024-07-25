@@ -27,9 +27,9 @@ class MainActivity : AppCompatActivity() {
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
-        val nameList = getNames()
-        val descList = getDesc()
-        val solutionList = getSolution()
+        val nameList = getResourcesList(R.array.names)
+        val descList = getResourcesList(R.array.descs)
+        val solutionList = getResourcesList(R.array.solutions)
         val imageList = getImage()
 
         dataList.addAll(nameList.mapIndexed { index, name ->
@@ -53,21 +53,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun getNames(): IntArray {
-        return intArrayOf(
-            R.string.pyramidsOfNagasetti,
-            R.string.shiftCipher,
-            R.string.learningToCapitalize,
-            R.string.readableMobileNumber,
-            R.string.characterFrequency,
-            R.string.containsDuplicate,
-            R.string.parenthesisMatching,
-            R.string.searchProperly,
-            R.string.ninerNumber,
-            R.string.simpleInterestCalcu
-        )
-    }
-
     private fun getImage(): IntArray {
         return intArrayOf(
             R.drawable.pyramids_of_nagasetti,
@@ -80,36 +65,6 @@ class MainActivity : AppCompatActivity() {
             R.drawable.search_properly,
             R.drawable.niner_num,
             R.drawable.simple_interest_calcu
-        )
-    }
-
-    private fun getDesc(): IntArray {
-        return intArrayOf(
-            R.string.pyramidsOfNagasettiDesc,
-            R.string.shiftCipherDesc,
-            R.string.learningToCapitalizeDesc,
-            R.string.readableMobileNumberDesc,
-            R.string.characterFrequencyDesc,
-            R.string.containsDuplicateDesc,
-            R.string.parenthesisMatchingDesc,
-            R.string.searchProperlyDesc,
-            R.string.ninerNumberDesc,
-            R.string.simpleInterestCalcuDesc
-        )
-    }
-
-    private fun getSolution(): IntArray {
-        return intArrayOf(
-            R.string.pyramidsOfNagasettiSolution,
-            R.string.shiftCipherSolution,
-            R.string.learningToCapitalizeSolution,
-            R.string.readableMobileNumberSolution,
-            R.string.characterFrequencySolution,
-            R.string.containsDuplicateSolution,
-            R.string.parenthesisMatchingSolution,
-            R.string.searchProperlySolution,
-            R.string.ninerNumberSolution,
-            R.string.simpleInterestCalcuSolution
         )
     }
 
@@ -143,7 +98,7 @@ class MainActivity : AppCompatActivity() {
         Log.e("Main Activity", "onRestart called")
     }
 
-        private fun getResourcesList(arrayResId: Int): IntArray {
-            return resources.getIntArray(arrayResId)
+        private fun getResourcesList(arrayResId: Int): Array<String> {
+            return resources.getStringArray(arrayResId)
         }
 }

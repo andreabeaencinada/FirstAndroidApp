@@ -30,7 +30,7 @@ class ListAdapter(context: Context, dataArrayList: MutableList<ListData>) :
         binding.listNumber.text = "Problem Set $listPosition"
 
         listImage.setImageResource(listData!!.image)
-        listName.setText(listData.name)
+        listName.text = listData.name
 
         return view
     }

@@ -1,8 +1,8 @@
 package com.example.helloandrea
 
 data class ListData(
-    var name: Int,
-    var solution: Int,
-    var desc: Int,
+    var name: String,
+    var solution: String,
+    var desc: String,
     var image: Int
 )

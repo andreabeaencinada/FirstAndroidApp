@@ -1,0 +1,38 @@
+<resources>
+    <integer-array name="names">
+        <item>@string/pyramidsOfNagasetti</item>
+        <item>@string/shiftCipher</item>
+        <item>@string/learningToCapitalize</item>
+        <item>@string/readableMobileNumber</item>
+        <item>@string/characterFrequency</item>
+        <item>@string/containsDuplicate</item>
+        <item>@string/parenthesisMatching</item>
+        <item>@string/ninerNumber</item>
+        <item>@string/searchProperly</item>
+        <item>@string/simpleInterestCalcu</item>
+    </integer-array>
+    <integer-array name="descs">
+        <item>@string/pyramidsOfNagasettiDesc</item>
+        <item>@string/shiftCipherDesc</item>
+        <item>@string/learningToCapitalizeDesc</item>
+        <item>@string/readableMobileNumberDesc</item>
+        <item>@string/characterFrequencyDesc</item>
+        <item>@string/containsDuplicateDesc</item>
+        <item>@string/parenthesisMatchingDesc</item>
+        <item>@string/ninerNumberDesc</item>
+        <item>@string/searchProperlyDesc</item>
+        <item>@string/simpleInterestCalcuDesc</item>
+    </integer-array>
+    <integer-array name="solutions">
+        <item>@string/pyramidsOfNagasettiSolution</item>
+        <item>@string/shiftCipherSolution</item>
+        <item>@string/learningToCapitalizeSolution</item>
+        <item>@string/readableMobileNumberSolution</item>
+        <item>@string/characterFrequencySolution</item>
+        <item>@string/containsDuplicateSolution</item>
+        <item>@string/parenthesisMatchingSolution</item>
+        <item>@string/ninerNumberSolution</item>
+        <item>@string/searchProperlySolution</item>
+        <item>@string/simpleInterestCalcuSolution</item>
+    </integer-array>
+</resources>

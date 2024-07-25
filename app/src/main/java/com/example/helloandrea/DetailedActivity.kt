@@ -34,16 +34,16 @@ class DetailedActivity : AppCompatActivity() {
 
     private fun handleIntent() {
         intent?.let {
-            val name = it.getIntExtra(NAME_KEY, R.string.error)
-            val solution = it.getIntExtra(SOLUTION_KEY, R.string.error)
-            val desc = it.getIntExtra(DESC_KEY, R.string.error)
+            val name = it.getStringExtra(NAME_KEY)
+            val solution = it.getStringExtra(SOLUTION_KEY)
+            val desc = it.getStringExtra(DESC_KEY)
             val image = it.getIntExtra(IMAGE_KEY, R.drawable.ic_launcher_foreground)
            val position = it.getIntExtra(POSITION_KEY, 0)
 
             binding.apply {
-                problemSetName.setText(name)
-                problemSetDescription.setText(desc)
-                problemSetSolution.setText(solution)
+                problemSetName.text = name
+                problemSetDescription.text = desc
+                problemSetSolution.text = solution
                 problemSetImage.setImageResource(image)
             }
             supportActionBar?.title = "Problem Set $position"
