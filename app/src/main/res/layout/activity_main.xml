@@ -48,6 +48,6 @@
         android:paddingBottom="25dp"
         android:layout_marginTop="70dp"
         android:scrollbars="vertical"
-        tools:listitem="@layout/list_item" />
+        tools:listitem="@layout/list_item"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

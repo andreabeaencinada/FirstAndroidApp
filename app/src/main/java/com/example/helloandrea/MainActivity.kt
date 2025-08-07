@@ -9,17 +9,15 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.example.helloandrea.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
-
     private var dataList: MutableList<ListData> = mutableListOf()
     private lateinit var binding: ActivityMainBinding
     private lateinit var listAdapter: ListAdapter
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Log.e("main activity", "onCreate called")
 
-        Thread.sleep(2000)
+        Thread.sleep(500)
         installSplashScreen()
 
         binding = ActivityMainBinding.inflate(layoutInflater)
@@ -41,7 +39,7 @@ class MainActivity : AppCompatActivity() {
         binding.listview.isClickable = true
 
         binding.listview.onItemClickListener = AdapterView.OnItemClickListener { _, _, i, _ ->
-            Log.e("Main Activity","item clicked")
+            Log.e("Main Activity","item clicked: $i")
             Intent(this, DetailedActivity::class.java).apply {
                 putExtra(DetailedActivity.NAME_KEY, nameList[i])
                 putExtra(DetailedActivity.SOLUTION_KEY, solutionList[i])
@@ -98,7 +96,7 @@ class MainActivity : AppCompatActivity() {
         Log.e("Main Activity", "onRestart called")
     }
 
-        private fun getResourcesList(arrayResId: Int): Array<String> {
-            return resources.getStringArray(arrayResId)
-        }
+    private fun getResourcesList(arrayResId: Int): Array<String> {
+        return resources.getStringArray(arrayResId)
+    }
 }

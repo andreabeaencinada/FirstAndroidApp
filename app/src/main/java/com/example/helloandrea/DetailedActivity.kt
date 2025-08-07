@@ -46,7 +46,7 @@ class DetailedActivity : AppCompatActivity() {
                 problemSetSolution.text = solution
                 problemSetImage.setImageResource(image)
             }
-            supportActionBar?.title = "Problem Set $position"
+            supportActionBar?.title = "Problem Number $position"
         }
     }
 

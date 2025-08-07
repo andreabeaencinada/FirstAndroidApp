@@ -31,7 +31,7 @@
             android:layout_width="200dp"
             android:layout_height="25dp"
             android:id="@+id/listNumber"
-            android:text="problem set 1"
+            android:text="@string/problemnumber"
             android:textSize="15sp"
             android:textColor="?attr/colorSecondary"
             android:layout_marginStart="30dp"

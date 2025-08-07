@@ -35,7 +35,9 @@ fun sky(n: Int): String {
 }
 
 fun main() {
-    val input = arrayOf(Pair(5, '#'), Pair(4, '@'), Pair(2, '*'))
+    val input = arrayOf(Pair(5, '#'),
+                        Pair(4, '@'),
+                        Pair(2, '*'))
     input.forEach
         makePyramid(it)
 }"""
@@ -56,10 +58,11 @@ Display the deciphered message retaining all non-letter characters in the messag
     """
         </string>
         <string name="shiftCipherSolution">
-            """fun shiftCipher(message: String, shiftDirection: String): String {
+            """fun shiftCipher(message: String,
+                shiftDir: String): String {
     var decipheredMessage = \"\"
-    val shiftSign = shiftDirection.first()
-    var shift = shiftDirection.drop(1).toInt()
+    val shiftSign = shiftDir.first()
+    var shift = shiftDir.drop(1).toInt()
     shift %=26
     if(shiftSign !in listOf(\'l\', \'r\'))
         return \"Invalid secret shift key\"
@@ -69,15 +72,18 @@ Display the deciphered message retaining all non-letter characters in the messag
         else {
             for(i in 97..122) {
                 if (it.code == i) {
-                    decipheredMessage += if (shiftSign == \'l\') {
-                        if (i - 97 + shift \u003C 26)
-                            (i + shift).toChar()
-                        else
-                            (i + shift - 26).toChar()
-                    } else if ( i - shift \u003C 97)
-                        (i + 26 - shift).toChar()
-                    else
-                        (i - shift).toChar()
+                    decipheredMessage +=
+                    if (shiftSign == \'l\') {
+                        if (i-97+shift \u003C 26){
+                            (i+shift)
+                            .toChar() }
+                        else {
+                            (i+shift-26)
+                            .toChar() }
+                    }else if (i-shift \u003C 97) {
+                        (i+26-shift).toChar()
+                    } else {
+                        (i-shift).toChar() }
                 }
             }
         }
@@ -87,12 +93,21 @@ Display the deciphered message retaining all non-letter characters in the messag
 
 fun main() {
     val messages = arrayOf(
-        \"xunu nluhmgcmmcih mnuln: jliwyyx ni mywnil t6. yrjywn fulay junlifm ufiha nby qus. yhx.\",
-        \"fvezs xieq eaemxmrk ibxvegxmsr ex wigxsv b19. wxexyw: yrhixigxih\",
-        \"krvwloh sdwurov ghwhfwhg lq vhfwru a19. eudyr whdp prylqj wr hawudfwlrq vlwh e lq vhfwru b12.\")
-    val shiftKeys = arrayOf(\"l6\", \"r4\", \"l49\")
-    messages.forEachIndexed{ index, message ->
-    println(shiftCipher(message, shiftKeys[index])) }
+        \"xunu nluhmgcmmcih mnuln: jliwyyx ni
+         mywnil t6. yrjywn fulay junlifm
+         ufiha nby qus. yhx.\",
+        \"fvezs xieq eaemxmrk ibxvegxmsr ex
+         wigxsv b19. wxexyw: yrhixigxih\",
+        \"krvwloh sdwurov ghwhfwhg lq vhfwru
+         a19. eudyr whdp prylqj wr hawudfwlrq
+         vlwh e lq vhfwru b12.\")
+    val shiftKeys = arrayOf(\"l6\",
+                            \"r4\",
+                            \"l49\")
+    messages.forEachIndexed{index,message ->
+        println(shiftCipher(message,
+                shiftKeys[index]))
+    }
 }
     """
         </string>
@@ -107,10 +122,13 @@ Having said that, your goal then is: given a single-line input string, capitaliz
     </string>
     <string name="learningToCapitalizeSolution">
         """fun main() {
-    val inputs = arrayOf(\"hello world!\", \"\'cos it\'s complicated\", \"Oh nO!\")
+    val inputs = arrayOf(\"hello world!\",
+                    \"\'cos it\'s complicated\",
+                    \"Oh nO!\")
     inputs.forEach { input ->
         val words = input.split(\" \")
-        val capitalizedWords = words.map { word ->
+        val capitalizedWords = words.map{
+            word ->
             if (word.isNotEmpty()) {
                 var firstLetter = -1
                 for (i in word.indices) {
@@ -119,14 +137,20 @@ Having said that, your goal then is: given a single-line input string, capitaliz
                         break
                     }
                 }
-                if (firstLetter != -1)
-                    \"${word.substring(0, firstLetter)}${word[firstLetter].uppercaseChar()}${word.substring(firstLetter + 1)}\"
+                if (firstLetter != -1) {
+                    \"${word.substring(0,
+                     firstLetter)}${
+                     word[firstLetter].
+                     uppercaseChar()}${
+                     word.substring(
+                     firstLetter + 1)}\" }
                 else
                     word
             } else
                 word
         }
-        val capitalizedFirstWord = capitalizedWords.joinToString(\" \")
+        val capitalizedFirstWord =
+        capitalizedWords.joinToString(\" \")
         println(capitalizedFirstWord)
     }
 }
@@ -143,17 +167,44 @@ You, being a good programmer yourself, wanted to make these pesky mobile numbers
     </string>
     <string name="readableMobileNumberSolution">
         """fun mobileNumber(mobNum: String): String {
-    val readableMobileNum =  mobNum.filter { it.isDigit() }
+    val readableMobileNum =  mobNum.filter {
+                             it.isDigit() }
     return when {
-        readableMobileNum.startsWith(\"09\") \u0026\u0026 readableMobileNum.length == 11 -> \"(+63) ${readableMobileNum.substring(1, 4)} ${readableMobileNum.substring(4, 7)} ${readableMobileNum.substring(7)}\"
-        readableMobileNum.startsWith(\"639\") \u0026\u0026 readableMobileNum.length == 12 -> \"(+63) ${readableMobileNum.substring(2, 5)} ${readableMobileNum.substring(5, 8)} ${readableMobileNum.substring(8)}\"
-        readableMobileNum.startsWith(\"9\") \u0026\u0026 readableMobileNum.length == 10 -> \"(+63) ${readableMobileNum.substring(0,3)} ${readableMobileNum.substring(3, 6)} ${readableMobileNum.substring(6)}\"
+        readableMobileNum.startsWith(\"09\")
+        \u0026\u0026 readableMobileNum.length == 11
+        -> \"(+63) ${readableMobileNum
+            .substring(1,4)} ${readable
+            MobileNum.substring(4,7)}
+            ${readableMobileNum
+            .substring(7)}\"
+        readableMobileNum.startsWith(\"639\")
+        \u0026\u0026 readableMobileNum.length == 12
+        -> \"(+63) ${readableMobileNum
+            .substring(2,5)} ${readable
+            MobileNum.substring(5,8)}
+            ${readableMobileNum
+            .substring(8)}\"
+        readableMobileNum.startsWith(\"9\")
+        \u0026\u0026 readableMobileNum.length == 10 ->
+            \"(+63) ${readableMobileNum
+            .substring(0,3)} ${readable
+            MobileNum.substring(3,6)}
+            ${readableMobileNum
+            .substring(6)}\"
         else -> \"Invalid\"
     }
 }
 
 fun main() {
-    val mobileNum = arrayOf(\"900 123 4567\", \"9113334444\", \"639177654321\", \"8110000\", \"0919-012-3456\", \"09201112222\", \"(054)811-3333\", \"99.99\")
+    val mobileNum = arrayOf(
+                    \"900 123 4567\",
+                    \"9113334444\",
+                    \"639177654321\",
+                    \"8110000\",
+                    \"0919-012-3456\",
+                    \"09201112222\",
+                    \"(054)811-3333\",
+                    \"99.99\")
     mobileNum.forEach {
         println(mobileNumber(it)) }
 }
@@ -379,4 +430,5 @@ fun main() {
     <string name="description">Description:</string>
     <string name="problem_set_solutions">Problem Set Solutions</string>
     <string name="solution">Solution:</string>
+    <string name="problemnumber">Problem Number 1</string>
 </resources>

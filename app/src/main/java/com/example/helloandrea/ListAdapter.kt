@@ -27,8 +27,7 @@ class ListAdapter(context: Context, dataArrayList: MutableList<ListData>) :
         val listName = binding.listName
 
         val listPosition: Int = position + 1
-        binding.listNumber.text = "Problem Set $listPosition"
-
+        binding.listNumber.text = "Problem Number $listPosition"
         listImage.setImageResource(listData!!.image)
         listName.text = listData.name
 
